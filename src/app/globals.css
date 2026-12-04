@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-sand: #fff8ef;
+  --color-sand-200: #f6e7d3;
+  --color-ink: #10283a;
+  --color-ink-soft: #4b6475;
+  --color-sea: #0b6e8a;
+  --color-sea-dark: #075169;
+  --color-sea-light: #d9f1f6;
+  --color-sun: #ffb020;
+  --color-coral: #ff5f45;
+  --color-coral-dark: #e2462d;
+  --color-whats: #1faa53;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-sand);
+  color: var(--color-ink);
+}
+
+/* barra de rolagem horizontal discreta nos carrosséis */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* marcadores do mapa */
+.eai-marker {
+  background: transparent;
+  border: 0;
+}
+.eai-pin {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: white;
+  font-size: 18px;
+  box-shadow: 0 2px 8px rgb(16 40 58 / 0.3);
+  border: 3px solid var(--color-sea);
+}
+.eai-pin[data-level="1"] { border-color: #10b981; }
+.eai-pin[data-level="2"] { border-color: #f59e0b; }
+.eai-pin[data-level="3"] {
+  border-color: #f43f5e;
+  animation: eai-pulse 1.6s ease-out infinite;
+}
+@keyframes eai-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(244 63 94 / 0.55); }
+  100% { box-shadow: 0 0 0 14px rgb(244 63 94 / 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eai-pin[data-level="3"] { animation: none; }
+}
+
+.leaflet-container {
+  font-family: inherit;
+}
+.leaflet-popup-content {
+  margin: 10px 12px;
 }
