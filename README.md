@@ -4,7 +4,7 @@
 
 App web (PWA) com a agenda de eventos e os *points* (praias, bares, quiosques, baladas) de Santos, São Vicente, Praia Grande e Guarujá. O diferencial é o **"Como tá?"**: quem está no lugar toca em 😌 Tranquilo, 🙂 Movimentado ou 🔥 Bombando, sem precisar de conta, e todo mundo vê o termômetro ao vivo antes de sair de casa.
 
-> **Status:** MVP funcional, rodando localmente com Supabase. Ainda não publicado. O roteiro de publicação está em [LEIA-ME.md](LEIA-ME.md).
+🔗 **No ar:** [encontrai-omega.vercel.app](https://encontrai-omega.vercel.app) (MVP, ainda sem divulgação). O roteiro de publicação está em [LEIA-ME.md](LEIA-ME.md).
 
 ## Funcionalidades
 
@@ -25,7 +25,7 @@ App web (PWA) com a agenda de eventos e os *points* (praias, bares, quiosques, b
 | Estilo | Tailwind CSS 4 |
 | Banco, login e arquivos | Supabase (Postgres, Auth, Storage) |
 | Mapa | Leaflet + react-leaflet + OpenStreetMap (sem custo) |
-| Hospedagem prevista | Vercel (plano grátis) |
+| Hospedagem | Vercel (plano grátis) |
 
 ## Decisões técnicas que valem destacar
 
@@ -61,6 +61,6 @@ O passo a passo completo (login com Google, virar administrador, deploy na Verce
 
 ## Próximos passos
 
-- Publicar na Vercel e configurar um SMTP próprio para os e-mails de login.
+- Configurar um SMTP próprio para os e-mails de login e um domínio.
 - Cadastrar os primeiros 80 a 150 points e a agenda de fim de ano.
 - Testes automatizados (o CI hoje roda lint, checagem de tipos e build).
