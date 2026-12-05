@@ -72,3 +72,32 @@ body {
 .leaflet-popup-content {
   margin: 10px 12px;
 }
+
+/* tela de entrada: pôr do sol na praia */
+.eai-sunset {
+  background:
+    radial-gradient(80% 60% at 90% 0%, rgb(255 176 32 / 0.55), transparent 60%),
+    linear-gradient(160deg, #075169 0%, #0b6e8a 35%, #ff5f45 85%, #ffb020 100%);
+}
+.eai-wave {
+  background:
+    radial-gradient(120% 60% at 30% 100%, #d9f1f6 40%, transparent 41%),
+    radial-gradient(120% 70% at 80% 100%, rgb(217 241 246 / 0.6) 45%, transparent 46%);
+}
+.eai-float {
+  animation: eai-float 5s ease-in-out infinite;
+}
+@keyframes eai-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eai-float {
+    animation: none;
+  }
+}
