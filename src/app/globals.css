@@ -101,3 +101,47 @@ body {
     animation: none;
   }
 }
+
+/* página inicial: sol pulsando, ondas indo e vindo, coqueiro e "ao vivo" */
+.eai-sun {
+  animation: eai-sun 6s ease-in-out infinite;
+}
+@keyframes eai-sun {
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 50px 16px rgb(255 176 32 / 0.5);
+  }
+}
+.eai-wave-move {
+  background-size: 120% 100%;
+  animation: eai-wave-move 7s ease-in-out infinite alternate;
+}
+@keyframes eai-wave-move {
+  to {
+    background-position: 100% 0;
+    transform: translateY(4px);
+  }
+}
+.eai-palm {
+  animation: eai-palm 4s ease-in-out infinite;
+}
+@keyframes eai-palm {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+.eai-live {
+  animation: eai-pulse 1.6s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .eai-sun,
+  .eai-wave-move,
+  .eai-palm,
+  .eai-live {
+    animation: none;
+  }
+}
