@@ -58,17 +58,46 @@ export default async function Home({ searchParams }: PageProps<"/">) {
     <div className="space-y-7">
       {!supabaseConfigured() && <SetupNotice />}
 
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sea to-sea-dark p-5 text-white">
-        <div className="absolute -top-8 -right-8 size-32 rounded-full bg-sun/90" aria-hidden />
-        <p className="relative text-sm font-semibold text-sea-light">Verão na Baixada ☀️</p>
-        <h1 className="relative mt-1 text-2xl leading-tight font-extrabold">
+      <section className="eai-sunset relative overflow-hidden rounded-3xl px-5 pt-6 pb-16 text-white shadow-lg">
+        <div aria-hidden className="eai-sun absolute -top-10 -right-10 size-36 rounded-full bg-sun/85" />
+        <div aria-hidden className="eai-palm absolute right-3 bottom-6 origin-bottom text-6xl drop-shadow-lg sm:right-8 sm:text-7xl">
+          🌴
+        </div>
+        <div aria-hidden className="eai-wave eai-wave-move absolute inset-x-0 bottom-0 h-20" />
+        <p className="relative text-sm font-bold text-white/85">Verão na Baixada ☀️</p>
+        <h1 className="relative mt-1 text-3xl leading-tight font-extrabold">
           Onde tá bombando
           <br />
-          {city ? `em ${cityName(city)}` : "agora?"}
+          <span className="underline decoration-sun decoration-4 underline-offset-[6px]">
+            {city ? `em ${cityName(city)}` : "agora?"}
+          </span>
         </h1>
-        <p className="relative mt-2 max-w-xs text-sm text-white/85">
+        <p className="relative mt-2 max-w-sm text-sm text-white/90">
           Festas, points e eventos de Santos, São Vicente, Praia Grande e Guarujá. Quem tá lá avisa como tá.
         </p>
+
+        <div className="relative mt-4 flex flex-wrap gap-2">
+          {hot.length > 0 && <Stat value={hot.length} label="bombando agora" emoji="🔥" pulse />}
+          {today.length > 0 && (
+            <Stat value={today.length} label={today.length === 1 ? "evento hoje" : "eventos hoje"} emoji="📅" />
+          )}
+          <Stat value={places.length} label="points" emoji="📍" />
+        </div>
+
+        <div className="relative mt-4 flex gap-2">
+          <Link
+            href="/mapa"
+            className="rounded-2xl bg-white px-4 py-2.5 text-sm font-extrabold text-sea-dark shadow-lg active:translate-y-px"
+          >
+            🗺️ Ver no mapa
+          </Link>
+          <Link
+            href="/criar/evento"
+            className="rounded-2xl bg-white/20 px-4 py-2.5 text-sm font-extrabold text-white ring-1 ring-white/50 backdrop-blur active:translate-y-px"
+          >
+            📣 Divulgar
+          </Link>
+        </div>
       </section>
 
       <FilterBar city={city} vibe={vibe} />
@@ -131,6 +160,17 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         )}
       </section>
     </div>
+  );
+}
+
+function Stat({ value, label, emoji, pulse = false }: { value: number; label: string; emoji: string; pulse?: boolean }) {
+  return (
+    <span className="flex items-center gap-1.5 rounded-full bg-white/95 py-1 pr-3 pl-1.5 text-xs font-bold text-ink shadow">
+      <span aria-hidden className={`grid size-6 place-items-center rounded-full bg-sand-200 ${pulse ? "eai-live" : ""}`}>
+        {emoji}
+      </span>
+      <b className="text-sm">{value}</b> {label}
+    </span>
   );
 }
 
