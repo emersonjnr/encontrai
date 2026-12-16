@@ -10,5 +10,7 @@ export async function GET() {
   if (!url || !key) return Response.json({ ok: false, error: "supabase não configurado" }, { status: 500 });
   const { error } = await createClient(url, key, { auth: { persistSession: false } })
     .from("places").select("id", { head: true, count: "exact" }).limit(1);
-  return Response.json({ ok: !error, at: new Date().toISOString() }, { status: error ? 502 : 200 });
+  // erro com código (ex.: sem permissão para visitante) = o banco respondeu, então está acordado
+  const awake = !error || Boolean(error.code);
+  return Response.json({ ok: awake, at: new Date().toISOString() }, { status: awake ? 200 : 502 });
 }
